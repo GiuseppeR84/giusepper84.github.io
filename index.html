@@ -3,51 +3,228 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Giuseppe Rinaldin · Contatti</title>
+  <title>Giuseppe Rinaldin · Fisico Medico</title>
+  <meta name="description" content="Recapiti professionali di Giuseppe Rinaldin, Fisico Medico presso AULSS2 Marca Trevigiana.">
   <style>
-    body {
-      margin: 0;
-      padding: clamp(1.5rem, 8vw, 5rem) 1.5rem;
-      background: #f3f6fa;
-      color: #172f46;
-      font: 1rem/1.5 system-ui, sans-serif;
+    :root {
+      color-scheme: light;
+      --ink: #132d3b;
+      --muted: #4a6371;
+      --accent: #136b60;
+      --line: #d7e4e6;
+      --paper: #f3f8f8;
+      font: 100%/1.5 system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
     }
 
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+
     main {
-      box-sizing: border-box;
-      max-width: 32rem;
-      margin: 0 auto;
-      padding: clamp(1.5rem, 6vw, 3rem);
-      border: 1px solid #d5dfe8;
-      border-radius: 1rem;
+      max-width: 76rem;
+      margin-inline: auto;
+      padding: clamp(0.75rem, 3.5vw, 3rem) clamp(0.75rem, 3.5vw, 2.5rem) 2.5rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-areas: "brand portrait" "identity portrait" "action portrait";
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+      align-items: center;
+      gap: 1.5rem clamp(1.75rem, 5vw, 5rem);
+      padding: clamp(1.5rem, 5vw, 4rem);
+      border-radius: clamp(1rem, 2.5vw, 2rem);
+      color: #f7fbfb;
+      background: linear-gradient(125deg, #102634 12%, #14414b 100%);
+      box-shadow: 0 1.15rem 2.75rem #12334021;
+    }
+
+    .brand {
+      grid-area: brand;
+      justify-self: start;
+      padding: 0.4rem 0.55rem;
+      border-radius: 0.45rem;
       background: #fff;
     }
 
+    .brand img { display: block; width: clamp(6.7rem, 16vw, 9.2rem); height: auto; }
+    .identity { grid-area: identity; min-width: 0; }
+
     h1 {
-      margin: 0;
-      font-size: clamp(1.65rem, 7vw, 2.4rem);
-      line-height: 1.2;
+      margin: 0 0 0.75rem;
+      font: 500 clamp(2.4rem, 6.5vw, 5.2rem)/0.98 Georgia, serif;
+      letter-spacing: -0.035em;
+      overflow-wrap: anywhere;
     }
 
-    p { margin: 0.75rem 0 1.5rem; }
+    h1 span { display: block; }
 
-    a {
-      display: inline-block;
-      padding: 0.75rem 1rem;
-      border-radius: 0.5rem;
-      background: #174e76;
-      color: #fff;
+    .role {
+      margin: 0;
+      font-size: clamp(1rem, 2vw, 1.35rem);
+      font-weight: 650;
+      color: #b7ecdf;
+    }
+
+    .organization { margin: 0.2rem 0 0; color: #e0eeee; }
+
+    .portrait {
+      grid-area: portrait;
+      justify-self: end;
+      display: block;
+      width: 100%;
+      max-width: 24rem;
+      height: auto;
+      aspect-ratio: 1;
+      object-fit: cover;
+      object-position: center;
+      border: 0.25rem solid #d6f4eb;
+      border-radius: clamp(0.75rem, 2.5vw, 1.65rem);
+      box-shadow: 0.65rem 0.65rem #79c4b35c;
+    }
+
+    .save {
+      grid-area: action;
+      justify-self: start;
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.8rem 1.1rem;
+      border-radius: 0.65rem;
+      background: #b7ecdf;
+      color: #102f32;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .save span { font-size: 0.75rem; font-weight: 650; color: #29545a; }
+    .save:hover { background: #d3f7ed; }
+    .save:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+    .contacts { margin-top: clamp(1.5rem, 4vw, 2.75rem); }
+
+    h2 {
+      margin: 0 0 0.85rem;
+      font-size: clamp(1.4rem, 2.8vw, 1.85rem);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.34fr 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .contact-group {
+      min-width: 0;
+      margin: 0;
+      padding: 0.85rem 1.2rem;
+      border: 1px solid var(--line);
+      border-radius: 0.9rem;
+      background: #fff;
+    }
+
+    .contact-group div { padding: 0.55rem 0; }
+    .contact-group div + div { border-top: 1px solid var(--line); }
+
+    dt {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.83rem;
       font-weight: 650;
     }
 
-    a:focus-visible { outline: 3px solid #174e76; outline-offset: 4px; }
+    dd { margin: 0; }
+
+    dd a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2rem;
+      max-width: 100%;
+      color: var(--accent);
+      font-weight: 650;
+      text-underline-offset: 0.2em;
+      overflow-wrap: anywhere;
+    }
+
+    dd a:hover { color: #0e4b45; }
+    dd a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 0.15rem; }
+
+    @media (max-width: 54rem) {
+      .contact-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+      .contact-group:last-child { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 38rem) {
+      .hero {
+        grid-template-areas: "brand brand" "identity portrait" "action action";
+        grid-template-columns: minmax(0, 1fr) clamp(4.5rem, 24vw, 8rem);
+        gap: 1.25rem 0.7rem;
+        padding: clamp(1rem, 5vw, 1.5rem);
+      }
+
+      h1 { font-size: clamp(1.75rem, 8vw, 3.25rem); }
+      .organization { font-size: 0.875rem; }
+      .portrait { border-width: 0.16rem; box-shadow: 0.28rem 0.28rem #79c4b35c; }
+      .save { justify-self: stretch; }
+      .contact-grid { grid-template-columns: minmax(0, 1fr); }
+    }
   </style>
 </head>
 <body>
   <main>
-    <h1>Giuseppe Rinaldin</h1>
-    <p>Fisico Medico<br>AULSS2 Marca Trevigiana</p>
-    <a href="giuseppe-rinaldin.vcf">Salva contatto (.vcf)</a>
+    <header class="hero">
+      <div class="brand">
+        <img src="logo-aulss2.png" alt="Logo AULSS2 Marca Trevigiana, Regione del Veneto" width="231" height="112">
+      </div>
+      <div class="identity">
+        <h1><span>Giuseppe</span> <span>Rinaldin</span></h1>
+        <p class="role">Fisico Medico</p>
+        <p class="organization">AULSS2 Marca Trevigiana</p>
+      </div>
+      <img class="portrait" src="foto-profilo.jpg" alt="Ritratto di Giuseppe Rinaldin" width="640" height="640">
+      <a class="save" href="giuseppe-rinaldin-completa.vcf">Salva contatto <span>(.vcf)</span></a>
+    </header>
+
+    <section class="contacts" aria-labelledby="contatti">
+      <h2 id="contatti">Contatti</h2>
+      <div class="contact-grid">
+        <dl class="contact-group">
+          <div>
+            <dt>Email istituzionale</dt>
+            <dd><a href="mailto:giuseppe.rinaldin@aulss2.veneto.it">giuseppe.rinaldin@aulss2.veneto.it</a></dd>
+          </div>
+          <div>
+            <dt>Email personale</dt>
+            <dd><a href="mailto:giuseppe.medphys@gmail.com">giuseppe.medphys@gmail.com</a></dd>
+          </div>
+        </dl>
+        <dl class="contact-group">
+          <div>
+            <dt>Telefono di lavoro</dt>
+            <dd><a href="tel:+390422322278">+39 0422 322278</a></dd>
+          </div>
+          <div>
+            <dt>Cellulare</dt>
+            <dd><a href="tel:+393291531159">+39 329 153 1159</a></dd>
+          </div>
+        </dl>
+        <dl class="contact-group">
+          <div>
+            <dt>Sito web</dt>
+            <dd><a href="https://giusepper84.github.io/">giusepper84.github.io</a></dd>
+          </div>
+          <div>
+            <dt>LinkedIn</dt>
+            <dd><a href="https://www.linkedin.com/in/giuseppe-rinaldin-medicalphysicist/">Profilo LinkedIn</a></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
   </main>
 </body>
 </html>
